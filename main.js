@@ -12,14 +12,17 @@ const buttons = [];
 const selectedSlot = document.querySelector('#selected-slot');
 const selectedHead = document.querySelector('#selected-head');
 const selectedMaterial = document.querySelector('#selected-material');
+const english = document.documentElement.lang === 'en';
+const colorNamesEn = ['Terracotta', 'Apricot', 'Malt', 'Oat', 'Brick', 'Rose', 'Blush', 'Taupe', 'Pine', 'Sage', 'Celadon', 'Olive', 'Teal', 'Mist blue', 'Lavender', 'Espresso'];
+const colorName = (index) => english ? colorNamesEn[index] : colors[index][1];
 
 function selectSlot(index) {
   const bank = Math.floor(index / 4) + 1;
   const lane = index % 4 + 1;
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-  selectedSlot.textContent = `ACE ${bank} · 槽 ${lane}`;
-  selectedHead.textContent = `喷头 ${lane}`;
-  selectedMaterial.textContent = `PLA · ${colors[index][1]}`;
+  selectedSlot.textContent = `ACE ${bank} · ${english ? 'Slot' : '槽'} ${lane}`;
+  selectedHead.textContent = `${english ? 'Toolhead' : '喷头'} ${lane}`;
+  selectedMaterial.textContent = `PLA · ${colorName(index)}`;
 }
 
 for (let bank = 0; bank < 4; bank++) {
@@ -35,7 +38,7 @@ for (let bank = 0; bank < 4; bank++) {
     button.type = 'button';
     button.className = 'slot-swatch';
     button.textContent = lane + 1;
-    button.setAttribute('aria-label', `ACE ${bank + 1}，槽 ${lane + 1}，${name}`);
+    button.setAttribute('aria-label', english ? `ACE ${bank + 1}, slot ${lane + 1}, ${colorName(index)}` : `ACE ${bank + 1}，槽 ${lane + 1}，${name}`);
     button.setAttribute('aria-controls', 'route-detail');
     button.style.setProperty('--slot-color', hex);
     button.style.setProperty('--slot-ink', lightInk ? '#FFFEFA' : '#302D27');

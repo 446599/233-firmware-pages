@@ -42,6 +42,9 @@ nav { display: flex; gap: clamp(18px, 2.8vw, 42px); align-items: center; color: 
 nav a:hover, .footer-links a:hover, .sources a:hover { color: var(--primary); }
 .github-link { justify-self: end; border: 1px solid var(--line); border-radius: 999px; padding: 7px 17px; font-size: .87rem; font-weight: 700; }
 .github-link:hover { background: var(--wash); }
+.header-links { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.language-link { font-size: .87rem; font-weight: 700; white-space: nowrap; }
+.language-link:hover { color: var(--primary); }
 
 .hero { display: grid; grid-template-columns: .93fr 1.07fr; align-items: center; gap: clamp(30px, 5.2vw, 78px); padding-block: clamp(45px, 6.3vw, 98px) clamp(60px, 7vw, 104px); }
 .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--primary); font-size: .82rem; font-weight: 750; letter-spacing: .14em; }
@@ -191,7 +194,7 @@ tbody tr:last-child > * { border-bottom: 0; }
   .header-inner { grid-template-columns: 1fr auto; min-height: 68px; row-gap: 10px; }
   .header-inner nav { grid-row: 2; grid-column: 1/-1; padding-bottom: 12px; }
   .header-inner .brand { padding-top: 13px; }
-  .header-inner .github-link { align-self: end; }
+  .header-inner .header-links { padding-top: 13px; }
   .hero { grid-template-columns: 1fr; padding-block: 39px 48px; }
   .hero h1 { font-size: clamp(3rem, 11vw, 4.8rem); margin-block: 17px; }
   .hero-actions { margin-block: 19px; }
@@ -212,6 +215,8 @@ tbody tr:last-child > * { border-bottom: 0; }
   tbody td { width: auto; font-size: .88rem; padding: 8px 13px 13px; }
   tbody td::before { content: "原厂 U1"; display: block; color: var(--muted); margin-bottom: 4px; font-size: .78rem; font-weight: 740; }
   tbody td:last-child::before { content: "233 固件"; color: var(--primary); }
+  html[lang="en"] tbody td::before { content: "Stock U1"; }
+  html[lang="en"] tbody td:last-child::before { content: "233 firmware"; }
   .validation-results div { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
