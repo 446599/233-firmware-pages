@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5f3ee">
-  <meta name="description" content="233 是面向 Snapmaker U1 的社区固件。接上兼容的 ACE 后可在屏幕上操作 MultiACE 进料、退料、烘干，支持转动烘干、RFID 读取与余量估算。">
+  <meta name="description" content="233 固件 1902.28 预发布：面向 Snapmaker U1 的 MultiACE 集成、触屏耗材操作与网页打印管理。">
   <title>233 固件 · Snapmaker U1</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css?v=ace-controls">
@@ -24,7 +24,7 @@
         <a href="#compare">原厂对比</a>
         <a href="#tested">验证记录</a>
       </nav>
-      <a class="github-link" href="https://github.com/446599/233-firmware-pages">GitHub</a>
+      <a class="github-link" href="https://github.com/446599/snapfxxker-os">GitHub</a>
     </div>
   </header>
 
@@ -33,12 +33,12 @@
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> SNAPMAKER U1 社区固件</p>
         <h1 id="hero-title">接上 ACE，<br><em>就能用。</em></h1>
-        <p class="hero-summary">233 已集成 MultiACE。按配套接法连好 ACE 和料管，无需手改配置，进料、退料和烘干都能直接在打印机屏幕上点。</p>
+        <p class="hero-summary">233 集成 MultiACE 1.94 与触屏操作。连接兼容的 ACE 后，可按料仓或喷头管理耗材、进料和退料。</p>
         <div class="hero-actions">
-          <a class="button primary" href="#features">看触屏怎么操作</a>
-          <a class="button secondary" href="#compare">和原厂比一比</a>
+          <a class="button primary" href="https://github.com/446599/snapfxxker-os/releases/tag/v2.1.2-233-1902.28">下载 1902.28 预发布版</a>
+          <a class="button secondary" href="#whats-new">查看本版更新</a>
         </div>
-        <p class="hero-meta">PAXX 系统底座 <span>·</span> 233 Screen <span>·</span> MultiACE</p>
+        <p class="hero-meta">2.1.2-233-1902.28 <span>·</span> PAXX <span>·</span> MultiACE 1.94 <span>·</span> 233 Screen</p>
       </div>
       <figure class="hero-interface">
         <div class="hero-device">
@@ -46,6 +46,19 @@
         </div>
         <figcaption><strong>233 Screen</strong><span>MultiACE 实机触屏 · 480 × 320</span></figcaption>
       </figure>
+    </section>
+
+    <section id="whats-new" class="section shell" aria-labelledby="whats-new-title">
+      <div class="section-heading">
+        <h2 id="whats-new-title">1902.28 更新。</h2>
+        <p>整合 MultiACE 1.94，并改进 ACE 料路、屏幕任务和网页打印管理。</p>
+      </div>
+      <div class="feature-line">
+        <article><h3>料路与退料</h3><p>记录已确认的 ACE2K 停放位置，区分从喷头退回和完全退出 ACE；支持可选的料管测距与后台换料。</p></article>
+        <article><h3>屏幕任务</h3><p>支持批量操作进度入口、右上角多选及已装料槽位高亮，进退料按对应来源操作。</p></article>
+        <article><h3>网页打印管理</h3><p>查看打印详情、模型预览、摄像头和屏幕画面，并可在预览中选择跳过模型。</p></article>
+      </div>
+      <p class="sources">预发布版；功能与验证范围详见 <a href="https://github.com/446599/snapfxxker-os/releases/tag/v2.1.2-233-1902.28">Release 说明</a>。整机升级不会自动刷写 ACE MCU。</p>
     </section>
 
     <section id="features" class="section shell" aria-labelledby="features-title">
@@ -64,7 +77,7 @@
       <div class="shell">
         <div class="section-heading">
           <h2 id="drying-title">按需要烘干。</h2>
-          <p>潮了可以单独烘，打印时也能选边烘边打。支持转动的料仓还可以让料盘在烘干期间转动。</p>
+          <p>通过兼容的 ACE 料仓，在屏幕上设置烘干温度和时长。</p>
         </div>
         <div class="drying-layout">
           <figure class="screen-tile">
@@ -73,8 +86,8 @@
           </figure>
           <div class="drying-options">
             <article><h3>单独烘干</h3><p>选耗材预设，也可以手动调整温度和时长。从同一页开始或停止。</p></article>
-            <article><h3>转动烘干</h3><p>支持的 ACE 料仓可选择要转动的料盘，烘干过程中让料盘间歇转动。</p></article>
-            <article><h3>边烘边打</h3><p>打印前可选 55 °C 烘干。打印结束或取消时，烘干随任务关闭。</p></article>
+            <article><h3>查看状态</h3><p>在页面查看温湿度和烘干运行状态，具体项目取决于料仓和固件。</p></article>
+            <article><h3>功能兼容</h3><p>转动烘干与边烘边打在不同版本中的支持情况，请以发布说明和设备实际配置为准。</p></article>
           </div>
         </div>
       </div>
@@ -121,7 +134,7 @@
           <tbody>
             <tr><th scope="row">连接和上手</th><td>使用 U1 原厂供料架和送料器</td><td>配套方案预置 MultiACE，接好兼容料仓和料路即可在屏幕上操作</td></tr>
             <tr><th scope="row">屏幕进退料</th><td>通过触屏控制原厂送料器，支持自动和手动装料</td><td>按 ACE 或喷头选路，直接进料、从喷头退出或退出 ACE</td></tr>
-            <tr><th scope="row">烘干</th><td>可搭配独立烘干设备</td><td>屏幕控制 ACE 烘干，兼容机型支持转动烘干，还可选 55 °C 边烘边打</td></tr>
+            <tr><th scope="row">烘干</th><td>可搭配独立烘干设备</td><td>屏幕控制兼容 ACE 烘干，功能取决于料仓和固件版本</td></tr>
             <tr><th scope="row">RFID 与余量</th><td>原厂供料架识别兼容的 Snapmaker RFID 耗材</td><td>读取兼容标签并关联到料槽，结合有效测量和料盘规格估算余量</td></tr>
             <tr><th scope="row">打印控制</th><td>原厂触屏的任务与控制页面</td><td>模型与进度同屏，暂停和停止并排，机舱灯收进「更多」</td></tr>
             <tr><th scope="row">网页管理</th><td>Snapmaker App 和 Snapmaker Orca</td><td>局域网内查看耗材颜色、材质和槽位，也能看机舱实时视频</td></tr>
@@ -134,14 +147,14 @@
     <section id="tested" class="section shell" aria-labelledby="tested-title">
       <div class="validation">
         <div class="validation-copy">
-          <p class="eyebrow">2026 年 11 月 24 日</p>
+          <p class="eyebrow">1902.28 · 预发布</p>
           <h2 id="tested-title">这版测到了哪里。</h2>
-          <p>PAXX 整合版已完成开机检查。实机触屏、料仓和网页数据一致，网页补丁更新后复测了配色预检。</p>
+          <p>云端构建、自动化测试和整包回读校验已完成；该版本已部署到一台 U1，四台 ACE 在线。</p>
         </div>
         <dl class="validation-results">
-          <div><dt>触屏和耗材页</dt><dd>实机打开耗材页，核对槽位颜色和喷头料路</dd></div>
-          <div><dt>机舱实时视频</dt><dd>网页实测 1080p · 约 30 fps</dd></div>
-          <div><dt>配色预检</dt><dd>复测通过，12 个有料槽参与配色</dd></div>
+          <div><dt>云端验证</dt><dd>契约测试、构建和固件回读校验通过</dd></div>
+          <div><dt>实机状态</dt><dd>U1 启动正常，四台 ACE 在线</dd></div>
+          <div><dt>验证范围</dt><dd>部分进退料和换料已测试；完整 16 槽回归仍待完成</dd></div>
         </dl>
       </div>
     </section>
@@ -183,6 +196,7 @@
       <a href="https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware">PAXX</a>
       <a href="https://github.com/decay71/multiACE">multiACE</a>
       <a href="https://github.com/prestonbrown/helixscreen">HelixScreen</a>
+      <a href="https://github.com/tobecwb/ace2k">ACE2K</a>
     </div>
   </footer>
 </body>
